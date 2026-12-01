@@ -64,6 +64,7 @@ fn main() -> std::process::ExitCode {
                 .job("UpdateGameListing", jobs::UpdateGameListing::from_args);
         })
         .with_routing(|routing, _| {
+            routing.health("/up");
             routing.web(|routes| {
                 routes.get(
                     "/",

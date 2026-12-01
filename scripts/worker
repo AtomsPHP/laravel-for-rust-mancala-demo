@@ -2,9 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
-args=(--env local --rust-bundle .atoms/game.atmr --rust-bundle .atoms/directory.atmr)
+args=(--rust-bundle .atoms/game.atmr --rust-bundle .atoms/directory.atmr)
 case "${1:-dev}" in
-  dev) exec "$CARGO_TARGET_DIR/debug/mancala" atoms:dev --port 18787 "${args[@]}" ;;
-  dry-run) exec "$CARGO_TARGET_DIR/debug/mancala" atoms:deploy "${args[@]}" --dry-run ;;
-  *) echo "Usage: scripts/worker [dev|dry-run]" >&2; exit 2 ;;
+  dev) exec "$CARGO_TARGET_DIR/debug/mancala" atoms:dev --env local --port 18787 "${args[@]}" ;;
+  dry-run) exec "$CARGO_TARGET_DIR/debug/mancala" atoms:deploy --env "${2:-local}" "${args[@]}" --dry-run ;;
+  deploy) exec "$CARGO_TARGET_DIR/debug/mancala" atoms:deploy --env production "${args[@]}" ;;
+  *) echo "Usage: scripts/worker dev | dry-run [local|production] | deploy" >&2; exit 2 ;;
 esac

@@ -6,6 +6,11 @@
       "worker_name": "mancala-local",
       "callback_url": "http://127.0.0.1:18080/atoms/callback",
       "debug_endpoints": true
+    },
+    "production": {
+      "worker_name": "atoms-mancala-rust-demo",
+      "callback_url": "https://mancala-rust.atomsphp.dev/atoms/callback",
+      "debug_endpoints": false
     }
   }
 }

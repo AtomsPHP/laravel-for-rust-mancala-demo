@@ -1,12 +1,12 @@
-# Mancala for Laravel for Rust
+# Atoms Mancala for Laravel Rust
 
-Play Mancala with another browser session or watch a game in progress. The Laravel for Rust application handles sessions, issues signed WebSocket tickets, and runs the queue. Two Rust Atoms run in a local Cloudflare Worker. Each game owns a SQLite database for its board and seats. A directory Atom indexes games for the lobby.
+[Play Mancala](https://mancala-rust.atomsphp.dev/) with another browser session or watch a game in progress. The Laravel Rust application handles sessions, issues signed WebSocket tickets, and runs the queue. Two Rust Atoms run in a Cloudflare Worker. Each game owns a SQLite database for its board and seats. A directory Atom indexes games for the lobby.
 
 The Vue board and game rules are adapted from the [Atoms Laravel Mancala demo](https://github.com/AtomsPHP/laravel-mancala-demo/tree/c9cd08019dee9806d040645840e3d3601e83d8ff). The in-app source viewer shows the Rust code used to build the game. See the [MIT license](LICENSE) for attribution.
 
 ## Set up
 
-Use Bash, rustup, a native C toolchain with SQLite development headers, Node.js 24 or later, npm, PHP CLI 8.3–8.6, and Composer 2. The project uses Laravel for Rust 0.1.1 and Atoms 0.12.1. Run these commands from the demo root. Local play requires no Cloudflare account.
+Use Bash, rustup, a native C toolchain with SQLite development headers, Node.js 24 or later, npm, PHP CLI 8.3–8.6, and Composer 2. The project uses Laravel Rust 0.1.1 and Atoms 0.12.1. Run these commands from the demo root. Local play requires no Cloudflare account. The [Laravel Rust installation guide](https://laravel.com/rust/docs/installation) covers the framework prerequisites.
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal --target wasm32-unknown-unknown
@@ -58,6 +58,14 @@ Keep `.env` across restarts to preserve encrypted sessions and the keys used for
 - A signed callback enqueues `UpdateGameListing` when a game starts, finishes or expires. The queue consumer updates the directory. The lobby checks each candidate against the game before displaying it. An alarm expires each game at its deadline, which defaults to 24 hours.
 
 The native application's routes are in [app/src/main.rs](app/src/main.rs). The [game](guests/game/src/lib.rs), [board rules](guests/game/src/board.rs), and [directory](guests/directory/src/lib.rs) run inside the Worker. The [Laravel for Rust quickstart](https://docs.atomsphp.dev/getting-started/laravel-rust/) and [Rust Atom guide](https://docs.atomsphp.dev/guides/rust-atoms/) describe the host and guest APIs.
+
+## Production
+
+Laravel Cloud serves the native app and runs `mancala queue:work --sleep=1`. MySQL stores queued jobs, callback nonces and ticket limits. Each game still stores its board and seats in its own Cloudflare Durable Object.
+
+Build the Vue assets with `npm ci --include=dev && npm run build` and the native server with `cargo build --locked --release -p mancala` from the workspace root. The server needs the generated `public/build/` directory at runtime. Run `mancala migrate --force` before switching traffic. The health endpoint is `/up`.
+
+Set `APP_URL` to the public HTTPS origin, `ATOMS_ENDPOINT` to the Worker's HTTPS origin, and `ATOMS_SHARED_SECRET` to the same secret on both services. Keep a persistent `APP_KEY` for encrypted cookies. After changing a guest, run `scripts/build-atoms`, then `scripts/worker dry-run production` and `scripts/worker deploy`. The production Worker and callback URL are defined in [atoms.json](atoms.json).
 
 ## Development
 
