@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import AtomsMark from './AtomsMark.vue';
+import SiteHeader from './SiteHeader.vue';
 import MancalaBoard from './MancalaBoard.vue';
 import { applyDrop, beginAnimatedMove, eventFromFrame } from '../game-state.js';
 import { csrfToken } from '../csrf.js';
@@ -241,10 +241,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="site-shell game-page">
-    <header class="site-header">
-      <AtomsMark />
+    <SiteHeader>
       <div class="connection-pill" :class="connection"><i></i>{{ connection === 'live' ? 'Connected' : connection }}</div>
-    </header>
+    </SiteHeader>
 
     <main class="game-main">
       <section class="game-heading">

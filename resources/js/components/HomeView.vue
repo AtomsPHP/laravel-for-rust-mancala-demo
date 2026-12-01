@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import AtomsMark from './AtomsMark.vue';
+import SiteHeader from './SiteHeader.vue';
 import SourcePanel from './SourcePanel.vue';
 import { csrfToken } from '../csrf.js';
 
@@ -67,7 +68,7 @@ onBeforeUnmount(() => window.clearInterval(refreshTimer));
 
 <template>
   <div class="site-shell home-page">
-    <header class="site-header"><AtomsMark /><a class="quiet-link" href="#source">See the code</a></header>
+    <SiteHeader><a class="quiet-link" href="#source">See the code</a></SiteHeader>
 
     <main>
       <section class="hero">
