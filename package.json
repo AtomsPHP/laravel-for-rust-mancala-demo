@@ -1,0 +1,23 @@
+{
+  "name": "laravel-rust-mancala-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:live": "node tests/live.mjs"
+  },
+  "dependencies": {
+    "prismjs": "^1.30.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^20.11.2",
+    "playwright": "1.65.1",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

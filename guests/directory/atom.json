@@ -1,0 +1,10 @@
+{
+  "type": "GameDirectory", "rust_abi": 1,
+  "methods": {
+    "register": {"args": ["string", "string"], "result": "null"},
+    "updateStatus": {"args": ["string", "string", "json"], "result": "null"},
+    "randomActive": {"args": ["int"], "result": "list"}
+  },
+  "capabilities": ["sql"],
+  "websocket": false, "migrations": ["migrations/001_games.sql"]
+}

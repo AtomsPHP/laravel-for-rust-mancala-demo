@@ -1,0 +1,14 @@
+{
+    "name": "atoms/laravel-for-rust-mancala-demo",
+    "description": "Local Atoms CLI for the Laravel for Rust Mancala demo",
+    "type": "project",
+    "license": "MIT",
+    "require-dev": {
+        "atoms/cli": "0.12.1"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+action=init
+if [[ -f atoms-worker/atoms-runtime.json ]]; then action=upgrade; fi
+npm exec --yes --package=@atomsphp/runtime-cloudflare@0.12.1 -- atoms-runtime-cloudflare "$action" atoms-worker
+npm ci --prefix atoms-worker --no-audit --no-fund

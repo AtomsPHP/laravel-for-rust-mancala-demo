@@ -1,0 +1,15 @@
+[package]
+name = "mancala"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+atoms-laravel.workspace = true
+laravel = { package = "laravel-rust", version = "=0.1.1", default-features = false, features = ["database-sqlite"] }
+serde.workspace = true
+serde_json.workspace = true
+axum = "0.8"
+uuid = { version = "1", features = ["v4"] }
+time = { version = "0.3", features = ["formatting"] }
+subtle = "2"

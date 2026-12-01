@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+cargo build --locked --release --target wasm32-unknown-unknown -p mancala-game -p mancala-directory
+mkdir -p .atoms
+for guest in game directory; do
+    atoms-packager pack "guests/$guest/atom.json" \
+        "$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/mancala_${guest}.wasm" ".atoms/$guest.atmr"
+    atoms-packager validate ".atoms/$guest.atmr"
+done

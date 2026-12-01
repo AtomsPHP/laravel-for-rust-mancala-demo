@@ -1,0 +1,10 @@
+/vendor/
+/target/
+/.atoms/
+/atoms-worker/
+/node_modules/
+/public/build/
+/storage/
+/.env
+/.env.atoms.*
+/database/*.sqlite*

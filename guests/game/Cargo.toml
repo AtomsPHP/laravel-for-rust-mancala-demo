@@ -1,0 +1,17 @@
+[package]
+name = "mancala-game"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atoms-guest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+atoms-harness = "=0.12.1"
+futures-executor = "0.3"
