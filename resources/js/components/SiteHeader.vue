@@ -7,7 +7,7 @@ import AtomsMark from './AtomsMark.vue';
     <AtomsMark />
     <div class="header-actions">
       <slot />
-      <a class="quiet-link github-link" href="https://github.com/AtomsPHP/atoms">
+      <a class="quiet-link github-link" href="https://github.com/AtomsPHP/atoms" target="_blank" rel="noopener noreferrer">
         GitHub
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 3h7v7m0-7L10 14" />
